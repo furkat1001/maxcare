@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.maxcare.android.application)
     alias(libs.plugins.maxcare.hilt)
@@ -9,7 +11,33 @@ android {
     defaultConfig {
         applicationId = "uz.maxcare.kids"
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
+    }
+
+    // Ключ загрузки Google Play — в android/keystore.properties (не в git, заполняет владелец).
+    // Без файла release остаётся неподписанным: Play Console такую сборку не примет.
+    // Отладочным ключом не подписываем намеренно: первая загрузка закрепляет ключ загрузки,
+    // а обновить MaxCare Kids в режиме Device Owner можно только той же подписью.
+    val keystoreProperties = Properties()
+    val keystoreFile = rootProject.file("keystore.properties")
+    if (keystoreFile.exists()) {
+        keystoreFile.inputStream().use(keystoreProperties::load)
+    }
+    signingConfigs {
+        if (!keystoreProperties.isEmpty) {
+            create("upload") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName("upload")
+        }
     }
 
     androidResources {
