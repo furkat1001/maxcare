@@ -18,7 +18,7 @@
 | Ads | **No**, the app does not contain ads |
 | App access | MaxCare: **All or some functionality is restricted** → тестовый логин родителя (см. ниже). MaxCare Kids: то же, плюс код подключения из MaxCare |
 | Content rating | Категория **Utility, Productivity, Communication, or Other**. На все вопросы о насилии, сексуальном контенте, азартных играх и т. п. — **No**. На вопрос «Do users interact / share content» — **No** |
-| Target audience | MaxCare: **18 and over**. MaxCare Kids: решаем отдельно (см. раздел 6) |
+| Target audience | Оба приложения: только **18 and over** (решение 2026-12-08). На вопрос «Could your app unintentionally appeal to children?» для Kids — **No**: приложение ставит и настраивает родитель, интерфейс рассчитан на взрослого |
 | News app | No |
 | Government app | No |
 | Financial features | **My app doesn't provide any financial features** (подписка через Google Play — это не финансовая функция) |
@@ -190,5 +190,5 @@ Parental control: a persistent notification shows the child that MaxCare Kids pr
 
 ## 6. Открытые решения
 
-- **Целевая аудитория MaxCare Kids.** Варианты: «18+» (ставит родитель, правила Families не применяются) или детские возраста (правила Families: строже, нужна сертификация SDK, детский рейтинг). Предложение: «18+» и в описании прямо писать, что приложение ставит родитель.
+- **Целевая аудитория** — решено 2026-12-08: оба приложения «18+». В описании Kids прямо пишем, что его устанавливает родитель.
 - **Закрытое тестирование.** Аккаунт личный: 12 тестировщиков 14 дней подряд, только после этого откроется доступ к рабочей версии.
